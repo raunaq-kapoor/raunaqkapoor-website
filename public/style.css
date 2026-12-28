@@ -55,12 +55,12 @@ h1 { font-size: 44px; line-height: 1.1; font-weight: 400; margin: 0 0 10px; }
 
 /* Side projects */
 .projects { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-.projects li { display: grid; grid-template-columns: 180px 1fr auto; gap: 4px 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.projects li { position: relative; display: grid; grid-template-columns: 180px 1fr auto; gap: 4px 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .projects h3 { font-size: 19px; font-weight: 600; margin: 0; }
 .projects p { margin: 0; }
 .go { color: var(--accent); text-decoration: none; font-size: 20px; line-height: 1; }
 .go::after { content: ""; position: absolute; inset: 0; }
-.projects li:has(.go) { position: relative; cursor: pointer; }
+.projects li:has(.go) { cursor: pointer; }
 .projects li:has(.go):hover h3 { color: var(--accent); }
 .status { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 
@@ -71,6 +71,10 @@ h1 { font-size: 44px; line-height: 1.1; font-weight: 400; margin: 0 0 10px; }
 /* Scroll fade (only once main.js has run) */
 .js .reveal { opacity: 0; transform: translateY(8px); transition: opacity 500ms ease, transform 500ms ease; }
 .js .reveal.in { opacity: 1; transform: none; }
+
+@media print {
+  .js .reveal { opacity: 1; transform: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { transition: none; opacity: 1; transform: none; }

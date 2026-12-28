@@ -1,5 +1,3 @@
-document.documentElement.classList.add('js');
-
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const reveal = (el) => el.classList.add('in');

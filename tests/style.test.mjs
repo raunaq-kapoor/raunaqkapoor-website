@@ -71,3 +71,21 @@ test('header, entries and project rows are marked to reveal', () => {
   assert.equal(count(/<article class="entry reveal"/g), 5);
   assert.equal(count(/<li class="reveal"/g), 3);
 });
+
+test('project rows anchor the stretched link without relying on :has()', () => {
+  const rules = [...css().matchAll(/([^{}]+)\{([^}]*)\}/g)]
+    .filter(([, sel, body]) => /(^|,)\s*\.projects li\s*$/.test(sel.trim()) && /position:\s*relative/.test(body));
+  assert.ok(rules.length > 0, 'expected `.projects li { position: relative }` outside :has()');
+});
+
+test('printing shows every section, scrolled to or not', () => {
+  const block = mediaBlock('@media print');
+  assert.match(block, /\.reveal/);
+  assert.match(block, /opacity:\s*1/);
+});
+
+test('js class is set before first paint, not by the deferred script', () => {
+  const head = html().split('</head>')[0];
+  assert.match(head, /<script>document\.documentElement\.classList\.add\('js'\)<\/script>/);
+  assert.ok(head.indexOf("classList.add('js')") < head.indexOf('style.css'), 'inline script should come before the stylesheet');
+});
