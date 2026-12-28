@@ -5,4 +5,88 @@
   --muted: #6f665d;
   --accent: #b4441f;
   --rule: #d8cfc3;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Instrument Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); color: var(--ink); }
+
+.page { max-width: 780px; margin: 0 auto; padding: 72px 28px 48px; }
+
+/* Header */
+.hd { display: grid; grid-template-columns: 168px 1fr; gap: 36px; align-items: center; }
+.hd img { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; filter: sepia(.12); }
+h1 { font-size: 44px; line-height: 1.1; font-weight: 400; margin: 0 0 10px; }
+.tag { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.45; color: var(--muted); margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; }
+.links a, .ft a { text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
+.links a:hover, .ft a:hover, .links a:focus-visible, .ft a:focus-visible { color: var(--accent); }
+.links .cv { color: var(--accent); font-weight: 600; }
+
+/* Sections */
+.sec { font-size: 26px; font-weight: 400; margin: 64px 0 22px; }
+
+/* Timeline */
+.entry { position: relative; display: grid; grid-template-columns: 110px 1fr; gap: 0 42px; }
+.entry::before { content: ""; position: absolute; left: 124px; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+.entry::after { content: ""; position: absolute; left: 119px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+.entry:last-child::before { bottom: auto; height: 14px; }
+.when { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.body { padding-bottom: 30px; }
+.entry h3 { font-size: 20px; font-weight: 600; line-height: 1.35; margin: 0 0 6px; }
+.mark { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 10px; border-radius: 7px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 400; vertical-align: 2px; }
+.body p { margin: 0; }
+.outcomes { list-style: none; margin: 8px 0 0; padding: 0; color: var(--accent); }
+.outcomes li { padding-left: 1.3em; text-indent: -1.3em; }
+.outcomes li::before { content: "→"; display: inline-block; width: 1.3em; text-indent: 0; }
+
+/* Side projects */
+.projects { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.projects li { display: grid; grid-template-columns: 180px 1fr auto; gap: 4px 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.projects h3 { font-size: 19px; font-weight: 600; margin: 0; }
+.projects p { margin: 0; }
+.go { color: var(--accent); text-decoration: none; font-size: 20px; line-height: 1; }
+.go::after { content: ""; position: absolute; inset: 0; }
+.projects li:has(.go) { position: relative; cursor: pointer; }
+.projects li:has(.go):hover h3 { color: var(--accent); }
+.status { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+
+/* Footer */
+.ft { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+.ft nav { display: flex; gap: 18px; }
+
+/* Scroll fade (only once main.js has run) */
+.js .reveal { opacity: 0; transform: translateY(8px); transition: opacity 500ms ease, transform 500ms ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { transition: none; opacity: 1; transform: none; }
+}
+
+@media (max-width: 700px) {
+  .page { padding: 48px 20px 40px; }
+  .hd { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+  .hd img { margin: 0 auto; width: 140px; height: 140px; }
+  h1 { font-size: 36px; }
+  .tag { font-size: 18px; }
+  .links { justify-content: center; }
+  .entry { grid-template-columns: 1fr; padding-left: 26px; }
+  .entry::before { left: 5px; }
+  .entry::after { left: 0; top: 7px; }
+  .when { font-size: 12px; padding-top: 0; margin-bottom: 4px; }
+  .projects li { grid-template-columns: 1fr auto; }
+  .projects p { grid-column: 1 / -1; grid-row: 2; }
 }
