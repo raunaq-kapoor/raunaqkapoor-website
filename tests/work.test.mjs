@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { html, section } from './helpers.mjs';
+import { html, section, exists } from './helpers.mjs';
 
 const entries = (id) => [...section(id).matchAll(/<article class="entry[^"]*">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
 const orgsIn = (id, orgs) => {
@@ -41,4 +41,17 @@ test('outcome lines verbatim', () => {
 
 test('eBay sentence states the business scale', () => {
   assert.ok(section('work').includes('$2B+ luxury, fashion and collectibles'));
+});
+
+test('each timeline entry shows its organisation logo, stored on the site', () => {
+  const expected = [
+    ['work', 'logos/ebay.png'], ['work', 'logos/amazon.png'], ['work', 'logos/mu-sigma.png'],
+    ['education', 'logos/notre-dame.png'], ['education', 'logos/manipal.png'],
+  ];
+  const all = [...entries('work'), ...entries('education')];
+  expected.forEach(([, src], i) => {
+    assert.match(all[i], new RegExp(`<img class="logo" src="${src}" alt="" width="28" height="28"`), src);
+    assert.ok(exists(src), `${src} missing`);
+  });
+  assert.doesNotMatch(html(), /class="mark"/);
 });
