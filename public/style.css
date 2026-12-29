@@ -34,9 +34,9 @@ h1 { font-size: 44px; line-height: 1.1; font-weight: 400; margin: 0 0 10px; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; }
 .links a, .ft a { text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
 .links a:hover, .ft a:hover, .links a:focus-visible, .ft a:focus-visible { color: var(--accent); }
-.links .cv { color: var(--accent); font-weight: 600; }
 
 /* Sections */
+.about p { margin: 0 0 12px; max-width: 62ch; }
 .sec { font-size: 26px; font-weight: 400; margin: 64px 0 22px; }
 
 /* Timeline */

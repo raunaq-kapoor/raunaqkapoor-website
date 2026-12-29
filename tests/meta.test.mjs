@@ -9,6 +9,8 @@ test('search description is present and short', () => {
   const d = meta('name', 'description');
   assert.ok(d, 'missing description');
   assert.ok(d.length < 160, `${d.length} chars`);
+  assert.match(d, /Toronto/);
+  assert.doesNotMatch(d, /product leader growing/);
 });
 
 test('social preview tags use absolute URLs', () => {

@@ -9,6 +9,8 @@ The current site (React + Vite, layout generated in Google Stitch) reads as a te
 
 ## Audience and success
 
+> **Update 2026-12-29:** Raunaq corrected the framing below. This is a personal homepage, not a recruiter page (LinkedIn covers that). As a result: About comes first, each job shows one highlight, the Résumé is a plain link, and Raunaq lives in Toronto (eight cities: Kanpur, Gurgaon, Manipal, Bengaluru, South Bend, Austin, New York, Toronto).
+
 - **Primary: recruiters and hiring managers.** They often arrive from LinkedIn, often on a phone. In about 30 seconds they should know who Raunaq is, the scale of the work, and where the résumé is.
 - **Secondary: people curious about the side projects.** They should see what each project does and be able to open it.
 - Success: a stranger can recall what Raunaq does and two results after one skim. The résumé and LinkedIn are visible without scrolling on desktop, and one scroll away on a phone.

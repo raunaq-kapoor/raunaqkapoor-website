@@ -26,17 +26,17 @@ test('date ranges present', () => {
   }
 });
 
-test('outcome lines verbatim', () => {
-  const outcomes = [
+test('one highlight per job, verbatim', () => {
+  const highlights = [
     '$300M in GMV growth from expanding Authenticity Guarantee into new categories and into the UK and Germany',
-    '60% faster delivery for buyers with a new pre-authentication and consignment model',
-    '$500K+ lower operating costs from an LLM-first approach to authentication',
     '$2.2M saved, and 24% fewer refund contacts, by launching instant refunds for cancellations before shipping',
-    '4% higher Prime retention from re-engagement campaigns for lapsed members',
-    'A go-to-market strategy that helped a pharma launch grow from $8M to $50M in sales in two years',
     'Designed the order defect rate Walmart.com used to flag non-compliant sellers',
   ];
-  for (const o of outcomes) assert.ok(section('work').includes(`<li>${o}</li>`), o);
+  const e = entries('work');
+  highlights.forEach((h, i) => {
+    assert.equal((e[i].match(/<li>/g) || []).length, 1, `job ${i} should have one highlight`);
+    assert.ok(e[i].includes(`<li>${h}</li>`), h);
+  });
 });
 
 test('eBay sentence states the business scale', () => {

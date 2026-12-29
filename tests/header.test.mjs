@@ -4,10 +4,10 @@ import { html, links, exists, section } from './helpers.mjs';
 
 const HEADLINE = 'I grow e-commerce businesses people trust, and build small AI tools on weekends.';
 const HEADER_LINKS = [
+  ['Newsletter', 'https://raunaq-newsletter.beehiiv.com/'],
+  ['Instagram', 'https://www.instagram.com/raunaqkapoor_/'],
   ['LinkedIn', 'https://www.linkedin.com/in/raunaq-kapoor/'],
   ['GitHub', 'https://github.com/raunaq-kapoor'],
-  ['Instagram', 'https://www.instagram.com/raunaqkapoor_/'],
-  ['Newsletter', 'https://raunaq-newsletter.beehiiv.com/'],
   ['Résumé', 'RaunaqKapoor_resume.pdf'],
 ];
 
@@ -55,4 +55,8 @@ test('external links open in a new tab safely', () => {
 test('no root-relative URLs, so the page works under a sub-path too', () => {
   const urls = [...html().matchAll(/(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
   assert.deepEqual(urls.filter((u) => u.startsWith('/') && !u.startsWith('//')), []);
+});
+
+test('résumé is a plain link, not a highlighted button', () => {
+  assert.doesNotMatch(section('top'), /class="cv"/);
 });
