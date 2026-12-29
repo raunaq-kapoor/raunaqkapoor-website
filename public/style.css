@@ -31,9 +31,15 @@ h1, h2, h3 { font-family: var(--serif); color: var(--ink); }
 .hd img { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; filter: sepia(.12); }
 h1 { font-size: 44px; line-height: 1.1; font-weight: 400; margin: 0 0 10px; }
 .tag { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.45; color: var(--muted); margin: 0; }
-.links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; }
-.links a, .ft a { text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
-.links a:hover, .ft a:hover, .links a:focus-visible, .ft a:focus-visible { color: var(--accent); }
+/* Social bar (top right) */
+.social { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin: -40px 0 28px; }
+.social a { display: inline-flex; color: var(--ink); text-decoration: none; }
+.social svg { display: block; }
+.social a:hover, .social a:focus-visible { color: var(--accent); }
+.social .resume { font-size: 15px; border-bottom: 1px solid var(--accent); padding-bottom: 1px; margin-left: 4px; }
+
+.ft a { text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
+.ft a:hover, .ft a:focus-visible { color: var(--accent); }
 
 /* Sections */
 .about p { margin: 0 0 12px; max-width: 62ch; }
@@ -86,7 +92,7 @@ h1 { font-size: 44px; line-height: 1.1; font-weight: 400; margin: 0 0 10px; }
   .hd img { margin: 0 auto; width: 140px; height: 140px; }
   h1 { font-size: 36px; }
   .tag { font-size: 18px; }
-  .links { justify-content: center; }
+  .social { margin: -24px 0 24px; }
   .entry { grid-template-columns: 1fr; padding-left: 26px; }
   .entry::before { left: 5px; }
   .entry::after { left: 0; top: 7px; }
