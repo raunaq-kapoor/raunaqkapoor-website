@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { html, exists } from './helpers.mjs';
 
-const SITE = 'https://raunaqkapoor.vercel.app/';
+const SITE = 'https://raunaqkapoor.dev/';
 const meta = (attr, key) => (html().match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`)) || [])[1];
 
 test('search description is present and short', () => {

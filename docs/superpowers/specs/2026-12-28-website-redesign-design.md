@@ -27,7 +27,7 @@ How to choose the design:
 3. A Framer or Carrd template. Fast and needs no code, but hosted on someone else's platform, paid for a custom domain, and limited to one page with less room to grow (Carrd).
 
 How to build it:
-1. **Plain HTML + CSS, static on Vercel (chosen).** A single page doesn't need a framework; there's nothing to maintain and it loads fast.
+1. **Plain HTML + CSS, static (chosen; hosted on GitHub Pages).** A single page doesn't need a framework; there's nothing to maintain and it loads fast.
 2. Astro. Useful if projects later get their own pages from Markdown files; it's overkill for one page today. This is the upgrade path.
 3. Keep React + Vite. Heavier than a mostly-text page needs.
 
@@ -81,7 +81,7 @@ I started in analytics and got my first taste of e-commerce working with Walmart
 
 ### Build and deploy
 - In the existing repo `raunaq-kapoor/raunaqkapoor-website`, on a new branch. The React/Vite/Tailwind setup is replaced by `index.html`, `style.css`, a few lines of JS for the scroll fade, and `public/` assets (photo, résumé, favicon).
-- `vercel.json` changes to serve static files (no build step). The existing Vercel project stays, and the branch gets a preview URL before anything goes live.
+- Hosting: **GitHub Pages** (Raunaq's choice, 2026-12-28, replacing Vercel). A GitHub Actions workflow runs the tests and publishes `public/` on every push to `main`. Domain: **raunaqkapoor.dev**, bought at Porkbun and pointed at GitHub Pages. Links inside the page are relative, so it also works at `raunaq-kapoor.github.io/raunaqkapoor-website/` before the domain is connected.
 - The uncommitted May 2026 work (Instagram link, Projects section, new résumé, CSS changes) is committed to its own branch first, so nothing is lost.
 
 ## Calls made by Claude (check these while reading)

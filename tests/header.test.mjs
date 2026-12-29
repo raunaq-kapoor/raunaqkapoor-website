@@ -8,7 +8,7 @@ const HEADER_LINKS = [
   ['GitHub', 'https://github.com/raunaq-kapoor'],
   ['Instagram', 'https://www.instagram.com/raunaqkapoor_/'],
   ['Newsletter', 'https://raunaq-newsletter.beehiiv.com/'],
-  ['Résumé', '/RaunaqKapoor_resume.pdf'],
+  ['Résumé', 'RaunaqKapoor_resume.pdf'],
 ];
 
 test('page title and name', () => {
@@ -50,4 +50,9 @@ test('external links open in a new tab safely', () => {
     assert.match(l.attrs, /target="_blank"/, l.href);
     assert.match(l.attrs, /rel="[^"]*noopener/, l.href);
   }
+});
+
+test('no root-relative URLs, so the page works under a sub-path too', () => {
+  const urls = [...html().matchAll(/(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(urls.filter((u) => u.startsWith('/') && !u.startsWith('//')), []);
 });

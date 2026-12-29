@@ -31,7 +31,7 @@ test('footer has year, newsletter and résumé', () => {
   assert.match(f, /id="year"/);
   const hrefs = links(f).map((l) => l.href);
   assert.ok(hrefs.includes('https://raunaq-newsletter.beehiiv.com/'));
-  assert.ok(hrefs.includes('/RaunaqKapoor_resume.pdf'));
+  assert.ok(hrefs.includes('RaunaqKapoor_resume.pdf'));
 });
 
 test('old dead links are gone', () => {
