@@ -1,19 +1,28 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { section } from './helpers.mjs';
+import { html, section } from './helpers.mjs';
 
-const work = () => section('work');
+const entries = (id) => [...section(id).matchAll(/<article class="entry[^"]*">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+const orgsIn = (id, orgs) => {
+  const e = entries(id);
+  assert.equal(e.length, orgs.length, `${id} entry count`);
+  orgs.forEach((org, i) => assert.match(e[i], new RegExp(`<h3[^>]*>[\\s\\S]*${org}`), org));
+};
 
-test('five timeline entries in order', () => {
-  const entries = [...work().matchAll(/<article class="entry[^"]*">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
-  assert.equal(entries.length, 5);
-  const orgs = ['eBay', 'University of Notre Dame', 'Amazon', 'Mu Sigma', 'Manipal Institute of Technology'];
-  orgs.forEach((org, i) => assert.match(entries[i], new RegExp(`<h3[^>]*>[\\s\\S]*${org}`), org));
+test('work section: three jobs in order', () => {
+  assert.match(section('work'), /<h2[^>]*>Work<\/h2>/);
+  orgsIn('work', ['eBay', 'Amazon', 'Mu Sigma']);
+});
+
+test('education section: two schools in order, after work', () => {
+  assert.match(section('education'), /<h2[^>]*>Education<\/h2>/);
+  orgsIn('education', ['University of Notre Dame', 'Manipal Institute of Technology']);
+  assert.ok(html().indexOf('id="work"') < html().indexOf('id="education"'));
 });
 
 test('date ranges present', () => {
-  for (const d of ['2023 – now', '2021 – 2023', '2018 – 2021', '2015 – 2018', '2011 – 2015']) {
-    assert.ok(work().includes(d), d);
+  for (const [id, d] of [['work', '2023 – now'], ['work', '2018 – 2021'], ['work', '2015 – 2018'], ['education', '2021 – 2023'], ['education', '2011 – 2015']]) {
+    assert.ok(section(id).includes(d), `${id}: ${d}`);
   }
 });
 
@@ -27,9 +36,9 @@ test('outcome lines verbatim', () => {
     'A go-to-market strategy that helped a pharma launch grow from $8M to $50M in sales in two years',
     'Designed the order defect rate Walmart.com used to flag non-compliant sellers',
   ];
-  for (const o of outcomes) assert.ok(work().includes(`<li>${o}</li>`), o);
+  for (const o of outcomes) assert.ok(section('work').includes(`<li>${o}</li>`), o);
 });
 
 test('eBay sentence states the business scale', () => {
-  assert.ok(work().includes('$2B+ luxury, fashion and collectibles'));
+  assert.ok(section('work').includes('$2B+ luxury, fashion and collectibles'));
 });

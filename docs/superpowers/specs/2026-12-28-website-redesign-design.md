@@ -85,7 +85,7 @@ I started in analytics and got my first taste of e-commerce working with Walmart
 - The uncommitted May 2026 work (Instagram link, Projects section, new résumé, CSS changes) is committed to its own branch first, so nothing is lost.
 
 ## Calls made by Claude (check these while reading)
-- Notre Dame and Manipal are included as timeline entries, like Karpathy's education entries. The 2022 internship folds into the Notre Dame entry.
+- Notre Dame and Manipal sit in their own **Education** timeline after **Work** (Raunaq's request, 2026-12-28). The 2022 internship folds into the Notre Dame entry.
 - The 2–3 outcomes per role were picked for business impact (GMV, cost, retention) over feature counts.
 - Project rows link to the live apps, not the GitHub repos.
 - GSAP, 21st.dev and Phosphor aren't used. The editorial style uses text links and needs none of them. The fade is a few lines of plain JS.
